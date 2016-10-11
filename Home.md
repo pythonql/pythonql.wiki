@@ -1,6 +1,6 @@
 # Welcome to the pythonql documentaton!
 
-## [[Intalling and running PythonQL|Installing-and-Running-PythonQL]]
+## [Intalling and running PythonQL](https://github.com/pavelvelikhov/pythonql/wiki/Installing-and-Running-PythonQL)
 
 ## [[First queries|first-queries]]
 
