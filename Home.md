@@ -1,16 +1,16 @@
 # Welcome to the pythonql documentaton!
 
-## [[Intalling and running PythonQL|Installing-and-Running-PythonQL]]
+## 1. [[Installing and running PythonQL|Installing-and-Running-PythonQL]]
 
-## [[First queries|first-queries]]
+## 2. [[First queries|first-queries]]
 
-## [[The Query expression|query-expr]]
+## 3. [[The Query expression|query-exp1. r]]
 
-* ### [[Simple queries|simple-queries]]
-* ### [[Joins|joins]]
-* ### [[Grouping|grouping]]
-* ### [[Sorting|sorting]]
+### 3.1. [[Simple queries|simple-queries]]
+### 3.2. [[Joins|joins]]
+### 3.3. [[Grouping|grouping]]
+### 3.4. [[Sorting|sorting]]
 
-## [[Nesting|nested-queries]]
+## 4. [[Nesting|nested-queries]]
 
-## [[Constructing results|constructing]]
+## 5. [[Constructing results|constructing]]
