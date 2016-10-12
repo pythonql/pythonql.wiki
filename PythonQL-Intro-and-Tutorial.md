@@ -33,7 +33,18 @@ Okay, once you got it all running, lets start making some queries. In PythonQL w
 
 In this comprehension variable <i>x</i> iterates over some iterable <i>gen_1</i>, and for each value of <i>x</i>, <i>y</i> iterates over <i>gen_2</i>. Then the pairs of values of <i>x</i> and <i>y</i> are filtered with <i>cond_i</i> and whatever remains is fed into a function <i>f(x,y)</i>. The results of this function, applied to the <i>x,y</i> pairs is returned as a list to the used.
 
-So 
+So let's build a list of tuples <i>(x,y)</i>, where <i>x</i> is an even number from 1 to 8, <i>y</i> is an odd number from 1 to 7 and <i>x>y</i>:
+
+```python
+result = [ (x,y) 
+           for x in range(1,8) 
+           for y in range(1,7) 
+           if x % 2 == 0 and 
+              y % 2 != 0 and 
+              x > y ]
+```
+
+So this is a common Python comprehension. What we have done with PythonQL is we extended this concept with a number of powerful and convenient constructs that turn comprehensions into a full scale query language. 
 
 ## 3. The Query expression
 
