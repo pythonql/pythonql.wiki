@@ -57,11 +57,11 @@ Let's now write a PythonQL query, where <i>x,y</i> are again iterating over inte
 result = [ (x, sum(y) as sum)
            for x in range(1,8), 
                y in range(1,7)
-           where x % 2 == 0 and y % 2 != 0 and x > y
+           if x % 2 == 0 and y % 2 != 0 and x > y
            group by x ]
 ```
 
-As you can see we just a few slight modifications to the comprehension and the resulting query is still quite Pythonic in style. We changed the <b>if</b> into <b>where</b> for the looks, if you wish you can keep using the <b>if</b> notation. We have added a <b>group by</b> clause at the end of the query, where we group by variable <i>x</i>. All other variables (<i>y</i> in this case) are turned into lists, which contain all the values of these variables for the specific value of <i>x</i>. Then, in the result, we apply the <i>sum</i> function to <i>y</i>. And we make use of the simple notation for named tuples in the tuple constructor. The first tuple element is called <i>x</i> by default and we explicitly name the second element.
+As you can see we just a few slight modifications to the comprehension and the resulting query is still quite Pythonic in style. We have added a <b>group by</b> clause at the end of the query, where we group by variable <i>x</i>. All other variables (<i>y</i> in this case) are turned into lists, which contain all the values of these variables for the specific value of <i>x</i>. Then, in the result, we apply the <i>sum</i> function to <i>y</i>. And we make use of the simple notation for named tuples in the tuple constructor. The first tuple element is called <i>x</i> by default and we explicitly name the second element.
 
 Let's do another simple case, before we jump into details of PythonQL. In this case we'll showcase the <b>let</b> clause. Let's again compute the sum of <i>ys</i>, but let's only output the tuples where this sum is odd. Let's do the group by as usual in this case, but let's add a <b>let</b> clause after it to compute the sum and another <b>if</b> clause to filter the sum. So our query becomes:
 
@@ -76,6 +76,8 @@ result = [ (x, sum_y)
            where sum_y % 2 != 0
            ]
 ```
+
+We changed the <b>if</b> into <b>where</b> for the looks, if you wish you can keep using the <b>if</b> notation. We've added a <b>let</b> clause after the <b>group by</b>, which computes a new variable <i>sum_y</i> and assigns it the sum of <i>ys</i>. And finally we put a filter on this sum with another <b>where</b> clause.
 
 ## 3. The Query expression
 
