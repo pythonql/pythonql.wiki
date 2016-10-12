@@ -18,9 +18,9 @@ And now simply run it as you would run a regular python script:
 
 ```python test.py```
 
-You should get an answer with squares of 1,2,3:
+You should get an answer with squares of 1, 2, 3 :
 
-```[1,4,9]```
+``` [1,4,9] ```
 
 
 ## 2. First queries
