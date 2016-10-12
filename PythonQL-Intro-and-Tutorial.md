@@ -93,7 +93,7 @@ So let's just into what clauses are there in our query language and how they are
 1. The first expression in the query, similar to the comprehensions, has to define what the output is.
 For example the <i>(x, sum_y)</> as in the previous query.
 2. Then we need some generator, which can be a <b>for</b>, <b>let</b> or <b>window</b> clause. We have seen the <b>for</b> and <b>let</b> examples already, we'll cover <b>window</b> later in the Tutorial.
-3. After this, we can have a mix of <b>for</b>, <b>let</b>, <b>where</b>, <b>group by</b>, <b>order by<b>,
+3. After this, we can have a mix of <b>for</b>, <b>let</b>, <b>where</b>, <b>group by</b>, <b>order by</b>,
 <b>window</b>, and <b>count</b> clauses. This is a bit different from classical query languages like SQL, but this arbitrary composition makes the language a lot more user-friendly.
 
 
