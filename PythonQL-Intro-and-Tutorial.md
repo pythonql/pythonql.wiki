@@ -46,6 +46,20 @@ result = [ (x,y)
 
 So this is a common Python comprehension. What we have done with PythonQL is we extended this concept with a number of powerful and convenient constructs that turn comprehensions into a full scale query language. 
 
+
+As you can see in the above comprehension - we already have the beginning of a query language: we construct the output tuple, we have two iterators (like the two FROM clauses in SQL), and we have a condition in the end (the WHERE clause). 
+
+
+Let's now write a PythonQL query, where <i>x,y</i> are again iterating over integers, but we will compute a sum of <i>ys</i> for each <x> and we will return tuples with names in them. This query in PythonQL will be:
+
+```python
+result = [ (x, sum(y) as sum)
+           for x in range(1,8), 
+               y in range(1,7)
+           if x % 2 == 0 and y % 2 != 0 and x > y
+           group by x ]
+```
+
 ## 3. The Query expression
 
 ## 3.1. Simple queries
