@@ -81,7 +81,19 @@ We changed the <b>if</b> into <b>where</b> for the looks, if you wish you can ke
 
 ## 3. The Query expression
 
-## 3.1. Simple queries
+Okay, we've seen the basics of the query expression in the examples above already. Let's dig a bit into the details. First of all, let's see what kind of query expressions there are. Since we modelled our queries after Python's comprehensions, the queries can occur exactly where the comprehension can be:
+
+* List comprehensions: This is what we've seen in the examples
+* Set comprehensions: Instead of a list, our queries will produce sets if we wrap them in <i>{ }</i>
+* Map comprehensions: We can build queries that produce sets, just like Python's map comprehensions
+* Generators: Our queries can produce a lazy generator, we just wrap the query expression in <i<( )</i>
+
+So let's just into what clauses are there in our query language and how they are combined to build queries:
+
+1. The first expression in the query, similar to the comprehensions, has to define what the output is.
+For example the <i>(x, sum_y)</> as in the previous query.
+2. Then we need some generator, which can be a <b>for</b>, <b>let</b> or <b>window</b> clause. 
+
 ## 3.2. Joins
 ## 3.3. Grouping
 ## 3.4. Sorting
