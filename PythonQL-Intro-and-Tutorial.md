@@ -53,6 +53,7 @@ As you can see in the above comprehension - we already have the beginning of a q
 Let's now write a PythonQL query, where <i>x,y</i> are again iterating over integers, but we will compute a sum of <i>ys</i> for each <x> and we will return tuples with names in them. This query in PythonQL will be:
 
 ```python
+#coding: pythonql
 result = [ (x, sum(y) as sum)
            for x in range(1,8), 
                y in range(1,7)
