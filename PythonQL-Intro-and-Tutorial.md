@@ -61,6 +61,8 @@ result = [ (x, sum(y) as sum)
            group by x ]
 ```
 
+As you can see we just a few slight modifications to the comprehension and the resulting query is still quite Pythonic in style. We have added a <b>group by</b> clause at the end of the query, where we group by variable <i>x</i>. All other variables (<i>y</i> in this case) are turned into lists, which contain all the values of these variables for the specific value of <i>x</i>. Then, in the result, we apply the <i>sum</i> function to <i>y</i>. And we make use of the simple notation for named tuples in the tuple constructor. The first tuple element is called <i>x</i> by default and we explicitly name the second element.
+
 ## 3. The Query expression
 
 ## 3.1. Simple queries
