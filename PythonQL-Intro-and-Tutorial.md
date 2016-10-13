@@ -103,7 +103,7 @@ In fact the two previous examples had joins in them: we have two variable iterat
 
 Let's look at the case of left outer join. In this case we are iterating over <i>left</i> object, and there might be zero matches with the <i>right</i> objects. But in the case of no match we still want to keep the <i>left</i> object, and bind the right variable to a None. In PythonQL the <b>let</b> clause will help us:
 
-```pythonql
+```python
 result = [ (x,y)
            for x in range(1,10)
            let ys = [  y for y in range(1,10) 
