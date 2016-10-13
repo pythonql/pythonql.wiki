@@ -110,7 +110,7 @@ result = [ (x,y)
                       where x%2 == 0 and x > y ],
                ys_and_none = ys if ys != [] else [ None ]
 
-           for x in ys_and_none ]
+           for y in ys_and_none ]
 ```
 
 ## 3.3. Grouping
