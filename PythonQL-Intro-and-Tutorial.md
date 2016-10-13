@@ -106,3 +106,35 @@ For example the <i>(x, sum_y)</i> as in the previous query.
 ## 5. Constructing results
 
 ## 6. Using windows
+
+## 7. PythonQL and Pandas
+
+So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
+
+We have defined two functions in the pythonql.pandas package:
+```python
+to_df( query_result, columns=[] )
+```
+Converts the result of a PythonQL query to a pandas DataFrame. If the result of the query is a list of
+named tuples, the DataFrame is created with the corresponding column names.
+
+```python
+wrap_df( dataFrame )
+```
+Wraps a pandas DataFrame, so that PythonQL queries can operate upon it and use convenient dot notation to access
+fields of the records. Here is an example:
+
+```python
+#coding: pythonql
+from pythonql.pandas import wrap_df
+
+df = someFunctionToCreateDataFrame()
+
+res = [ select (t.a as a, t.b as b)
+        for t in wrap_df(df)
+        where t.c > 10 ]
+```
+
+## 8. PythonQL and SQL Databases
+
+## 9. PythonQL and NoSQL Databases
