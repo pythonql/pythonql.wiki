@@ -112,13 +112,13 @@ For example the <i>(x, sum_y)</i> as in the previous query.
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
 
 We have defined two functions in the pythonql.pandas package:
-```python
+```
 to_df( query_result, columns=[] )
 ```
 Converts the result of a PythonQL query to a pandas DataFrame. If the result of the query is a list of
 named tuples, the DataFrame is created with the corresponding column names.
 
-```python
+```
 wrap_df( dataFrame )
 ```
 Wraps a pandas DataFrame, so that PythonQL queries can operate upon it and use convenient dot notation to access
