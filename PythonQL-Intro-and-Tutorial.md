@@ -67,7 +67,7 @@ Let's do another simple case, before we jump into details of PythonQL. In this c
 
 ```python
 #coding: pythonql
-result = [ (x, sum_y)
+result = [ select (x, sum_y)
            for x in range(1,8), 
                y in range(1,7)
            where x % 2 == 0 and y % 2 != 0 and x > y
@@ -77,7 +77,7 @@ result = [ (x, sum_y)
            ]
 ```
 
-We changed the <b>if</b> into <b>where</b> for the looks, if you wish you can keep using the <b>if</b> notation. We've added a <b>let</b> clause after the <b>group by</b>, which computes a new variable <i>sum_y</i> and assigns it the sum of <i>ys</i>. And finally we put a filter on this sum with another <b>where</b> clause.
+We changed the <b>if</b> into <b>where</b> for the looks, if you wish you can keep using the <b>if</b> notation. We've added a <b>let</b> clause after the <b>group by</b>, which computes a new variable <i>sum_y</i> and assigns it the sum of <i>ys</i>. We added a filter on this sum with another <b>where</b> clause. Finally, we added the <b>select</b> keyword in the beginning: this is optional, you can construct the results without the <b>select</b>.
 
 ## 3. The Query expression
 
@@ -96,8 +96,23 @@ For example the <i>(x, sum_y)</i> as in the previous query.
 3. After this, we can have a mix of <b>for</b>, <b>let</b>, <b>where</b>, <b>group by</b>, <b>order by</b>,
 <b>window</b>, and <b>count</b> clauses. This is a bit different from classical query languages like SQL, but this arbitrary composition makes the language a lot more user-friendly.
 
-
 ## 3.2. Joins
+
+Join in a very common operation in data wrangling and Python's list comprehensions already take care of the inner join case. 
+In fact the two previous examples had joins in them: we have two variable iterating over different generators, producing all possible pairs of values, and then we had a filter condition.
+
+Let's look at the case of left outer join. In this case we are iterating over <i>left</i> object, and there might be zero matches with the <i>right</i> objects. But in the case of no match we still want to keep the <i>left</i> object, and bind the right variable to a None. In PythonQL the <b>let</b> clause will help us:
+
+```pythonql
+result = [ (x,y)
+           for x in range(1,10)
+           let ys = [  y for y in range(1,10) 
+                      where x%2 == 0 and x > y ],
+               ys_and_none = ys if ys != [] else [ None ]
+
+           for x in ys_and_none ]
+```
+
 ## 3.3. Grouping
 ## 3.4. Sorting
 
