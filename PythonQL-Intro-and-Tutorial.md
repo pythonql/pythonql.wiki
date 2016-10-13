@@ -84,9 +84,9 @@ We changed the <b>if</b> into <b>where</b> for the looks, if you wish you can ke
 Okay, we've seen the basics of the query expression in the examples above already. Let's dig a bit into the details. First of all, let's see what kind of query expressions there are. Since we modelled our queries after Python's comprehensions, the queries can occur exactly where the comprehension can be:
 
 * List comprehensions: This is what we've seen in the examples
-* Set comprehensions: Instead of a list, our queries will produce sets if we wrap them in <i>{ }</i>
+* Set comprehensions: Instead of a list, our queries will produce sets if we wrap them in <i>{}</i>
 * Map comprehensions: We can build queries that produce sets, just like Python's map comprehensions
-* Generators: Our queries can produce a lazy generator, we just wrap the query expression in <i>( )</i>
+* Generators: Our queries can produce a lazy generator, we just wrap the query expression in <i>()</i>
 
 So let's just into what clauses are there in our query language and how they are combined to build queries:
 
