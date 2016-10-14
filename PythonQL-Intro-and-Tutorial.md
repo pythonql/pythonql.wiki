@@ -212,6 +212,66 @@ res = [ select x,y
 
 ## 9. Path Expressions
 
+Path expressions are really handy for processing deeply nested and semi-structured data. We have taken only the most
+useful path expressions from XQuery and JSONiq. Basically all we have are:
+
+* Child path step: ```source ./ label```
+* Descendant path step: ```source .// label```
+
+Where <i>source</i> is some expression that produces a nested structure and <i>label</i> is an expression that must evaluate to a string - it functions like a name test. Here's how they work.
+
+<b>Child step</b> can be applied to either an xml element, a list or a dict structure. 
+* In the case of an xml element it will select the children of the element whose tag matches the label.
+* In the case of a dict object (think of JSON's hashtable) it will select the value of a key that matches the label.
+* In the case of a list it will iterate over all objects in the list (if there are nested lists, it will recursively iterate over all of them) and match the objects as in the first two cases.
+
+Here's as example of a small JSON structure and a child step:
+
+```python
+#coding: pythonql
+
+db = [ {"region": [{"box": [1,2], "label":"lake" },
+                   {"box": {"box": [2,3]} },
+                   {"region": {"box":[ 1,2], "label":"lake"} },
+                   {"region": {"circle": [0.5,0.5,45], "label":"pond" }}] },
+       {"region": {"box": [1,2], "label":"lake" }}]
+
+print (list(db ./ 'region' ./ 'region' ))
+```
+
+The result of this query is a list of values of the regions at the second nesting level:
+```python
+[{'box': [1, 2], 'label': 'lake'}, 
+ {'circle': [0.5, 0.5, 45], 'label': 'pond'}]
+```
+
+<b>Descendents step</b> similarly can be applied to elements, maps and lists. They have exactly the
+same function as the child steps, except they traverse the whole structures, reaching all the descendants.
+Here is an example of a descendant step for the above dataset:
+
+```python
+#coding: pythonql
+
+db = [ {"region": [{"box": [1,2], "label":"lake" },
+                   {"box": {"box": [2,3]} },
+                   {"region": {"box":[ 1,2], "label":"lake"} },
+                   {"region": {"circle": [0.5,0.5,45], "label":"pond" }}] },
+       {"region": {"box": [1,2], "label":"lake" }}]
+
+print (list(db ../ 'box'))
+```
+
+The result of this step are all the values of key <i>'box'</i>, including one that contains a nested <i>'box'</i>:
+
+```python
+[
+ [1, 2], 
+ [1, 2], 
+ [1, 2], 
+ {'box': [2, 3]}, 
+ [2, 3]]
+```
+
 ## 10. Try / Except Expressions
 
 ## 11. Nesting
