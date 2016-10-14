@@ -151,6 +151,30 @@ flexibility to express <b>group by</b> queries in a more simple manner. So this 
 for doing a standalone left outer join. Next, we move to <b>group by</b>.
 
 ## 5.3. Grouping
+
+Grouping in PythonQL is more natural than in SQL and follows the paradigms of OQL and XQuery.
+When the <b>group by</b> clause is run, all variables in the group by clause form the key of the group by.
+All the other variables will also appear in the results, but they will now hold the lists of values of these variables
+that occur with the group by key.
+
+For example, the results of the following query is:
+
+```python
+res = [ select x,y
+        for x in range(1,5),
+            y in range(1,5)
+        where x > y
+        group by x ]
+```
+
+Will be: 
+```python
+[{"x": 2, "y": [1]},
+ {"x": 3, "y": [1,2]},
+ {"x": 4, "y": [1,2,3]}]
+```
+
+
 ## 5.4. Sorting
 
 ## 6. Nesting
