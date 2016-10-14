@@ -111,7 +111,7 @@ There are of course a number of differences:
 
 So let's continue our PythonQL walkthrough!
 
-## 3. The Query expression
+## 5. The Query expression
 
 Okay, we've seen the basics of the query expression in the examples above already. Let's dig a bit into the details. First of all, let's see what kind of query expressions there are. Since we modelled our queries after Python's comprehensions, the queries can occur exactly where the comprehension can be:
 
@@ -128,7 +128,7 @@ For example the <i>(x, sum_y)</i> as in the previous query.
 3. After this, we can have a mix of <b>for</b>, <b>let</b>, <b>where</b>, <b>group by</b>, <b>order by</b>,
 <b>window</b>, and <b>count</b> clauses. This is a bit different from classical query languages like SQL, but this arbitrary composition makes the language a lot more user-friendly.
 
-## 3.2. Joins
+## 5.2. Joins
 
 Join in a very common operation in data wrangling and Python's list comprehensions already take care of the inner join case. 
 In fact the two previous examples had joins in them: we have two variable iterating over different generators, producing all possible pairs of values, and then we had a filter condition.
@@ -150,16 +150,16 @@ outer joins are used in conjunction with a GROUP BY. But in the case of PythonQL
 flexibility to express <b>group by</b> queries in a more simple manner. So this trick above is sufficient
 for doing a standalone left outer join. Next, we move to <b>group by</b>.
 
-## 3.3. Grouping
-## 3.4. Sorting
+## 5.3. Grouping
+## 5.4. Sorting
 
-## 4. Nesting
+## 6. Nesting
 
-## 5. Constructing results
+## 7. Constructing results
 
-## 6. Using windows
+## 8. Using windows
 
-## 7. PythonQL and Pandas
+## 9. PythonQL and Pandas
 
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
 
@@ -187,6 +187,6 @@ res = [ select (t.a as a, t.b as b)
         where t.c > 10 ]
 ```
 
-## 8. PythonQL and SQL Databases
+## 10. PythonQL and SQL Databases
 
-## 9. PythonQL and NoSQL Databases
+## 11. PythonQL and NoSQL Databases
