@@ -274,6 +274,20 @@ The result of this step are all the values of key <i>'box'</i>, including one th
 
 ## 10. Try / Except Expressions
 
+When working with semi-structured or nested data it really useful to have try/except expressions. Python only has try/except statement, hence Python's comprehensions can't throw and catch exceptions inside (they can only throw an exception, terminating the whole comprehension). So suppose you're processing data and most of the time (99%) its good, but the rest of the time it will break your query in many different ways. This is the perfect case for the try/except expression.
+
+Let's see a very simple example: just summing up values in a list, and if some values are bad, treat them as zeros.
+
+```pythonql
+#coding: pythonql
+
+data = [ 15, 25, None, 80, 34, "34", "twenty", [12], 54, 12]
+
+res = sum([ select num 
+        for item in data
+        let num = try int(item) except 0 ])
+```
+
 ## 11. Nesting
 
 ## 12. Constructing results
