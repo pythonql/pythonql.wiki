@@ -278,7 +278,7 @@ When working with semi-structured or nested data it really useful to have try/ex
 
 Let's see a very simple example: just summing up values in a list, and if some values are bad, treat them as zeros.
 
-```pythonql
+```python
 #coding: pythonql
 
 data = [ 15, 25, None, 80, 34, "34", "twenty", [12], 54, 12]
