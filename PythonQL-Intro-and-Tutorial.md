@@ -174,16 +174,35 @@ Will be:
  {"x": 4, "y": [1,2,3]}]
 ```
 
+So there is nothing special in the <b>group by</b> clause, you can run other clauses right after it.
+We have already seen an example, where we had a <b>let</b> clause after <b>group by</b>, which computed
+a sum of values that were grouped under the key.
+
+You can also group by expressions in the <b>group by</b>. And we have added a way to name these expressions,
+so that you can refer to the later in the query. For example let's take the query above and group by the
+squares of x. We can write such query as follows:
+
+```python
+res = [ select x_squared, y
+        for x in range(1,5),
+            y in range(1,5)
+        where x > y
+        group by x**2 as x_squared ]
+```
 
 ## 5.4. Sorting
 
-## 6. Nesting
+## 6. Path Expressions
 
-## 7. Constructing results
+## 7. Try / Except Expressions
 
-## 8. Using windows
+## 8. Nesting
 
-## 9. PythonQL and Pandas
+## 9. Constructing results
+
+## 10. Using windows
+
+## 11. PythonQL and Pandas
 
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
 
@@ -211,6 +230,6 @@ res = [ select (t.a as a, t.b as b)
         where t.c > 10 ]
 ```
 
-## 10. PythonQL and SQL Databases
+## 12. PythonQL and SQL Databases
 
-## 11. PythonQL and NoSQL Databases
+## 13. PythonQL and NoSQL Databases
