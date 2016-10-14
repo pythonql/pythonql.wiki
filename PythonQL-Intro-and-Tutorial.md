@@ -105,8 +105,11 @@ There are of course a number of differences:
 
 * PythonQL is composable, the clauses can come in any order, as long as the first clause is a <b>select</b> and the next clause is some generator clause (<b>for</b>, <b>let</b> or <b>window</b>).
 * Expressions and subqueries can occur anywhere PythonQL. 
-* The <b>group by</b> clause in PythonQL creates nested structures, while SQL's only creates entities for aggregation functions. 
+* The <b>group by</b> clause in PythonQL creates nested structures, while SQL's only creates entities for aggregation functions. So PythonQL's group by's can be nested.
+* The <b>window</b> clause in PythonQL is quite different from SQL's, our definition is equivalent to XQuery's definition which we believe is cleaner and easier to understand than SQL's.
+* PythonQL can operate on top of nested data and produce nested data, while SQL works on top of flat tables and SQL queries produce a list of tuples in the result.
 
+So let's continue our PythonQL walkthrough!
 
 ## 3. The Query expression
 
