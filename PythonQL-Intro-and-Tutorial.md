@@ -339,7 +339,7 @@ performed at the source database.
 Again, we haven't built wrappers for NoSQL databases yet, so you need to get
 the data out yourself, then PythonQL will run on top of the data.
 
-## 16. PythonQL and Apache Spark
+## 16. PythonQL and Apache Hadoop
 
 We're planning to support Apache Spark in the future, including running queries
 on top of HDFS files. Actually, we're considering Apache Spark to be the only
