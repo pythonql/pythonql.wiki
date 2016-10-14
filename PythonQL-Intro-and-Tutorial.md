@@ -128,7 +128,7 @@ For example the <i>(x, sum_y)</i> as in the previous query.
 3. After this, we can have a mix of <b>for</b>, <b>let</b>, <b>where</b>, <b>group by</b>, <b>order by</b>,
 <b>window</b>, and <b>count</b> clauses. This is a bit different from classical query languages like SQL, but this arbitrary composition makes the language a lot more user-friendly.
 
-## 5.2. Joins
+## 6. Joins
 
 Join in a very common operation in data wrangling and Python's list comprehensions already take care of the inner join case. 
 In fact the two previous examples had joins in them: we have two variable iterating over different generators, producing all possible pairs of values, and then we had a filter condition.
@@ -150,7 +150,7 @@ outer joins are used in conjunction with a GROUP BY. But in the case of PythonQL
 flexibility to express <b>group by</b> queries in a more simple manner. So this trick above is sufficient
 for doing a standalone left outer join. Next, we move to <b>group by</b>.
 
-## 5.3. Grouping
+## 7. Grouping
 
 Grouping in PythonQL is more natural than in SQL and follows the paradigms of OQL and XQuery.
 When the <b>group by</b> clause is run, all variables in the group by clause form the key of the group by.
@@ -190,19 +190,29 @@ res = [ select x_squared, y
         group by x**2 as x_squared ]
 ```
 
-## 5.4. Sorting
+## 8. Sorting
 
-## 6. Path Expressions
+The <b>order by</b> clause in PythonQL works as expected, you can also order by expressions (but you can't give them names as in the <b>group by</b> clause). Here's a simple example:
 
-## 7. Try / Except Expressions
+```python
+res = [ select x,y
+        for x in range(1,5),
+            y in range(1,5)
+        where x > y
+        order by abs(x-y) asc, y desc ]
+```
 
-## 8. Nesting
+## 9. Path Expressions
 
-## 9. Constructing results
+## 10. Try / Except Expressions
 
-## 10. Using windows
+## 11. Nesting
 
-## 11. PythonQL and Pandas
+## 12. Constructing results
+
+## 13. Using windows
+
+## 14. PythonQL and Pandas
 
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
 
@@ -230,6 +240,8 @@ res = [ select (t.a as a, t.b as b)
         where t.c > 10 ]
 ```
 
-## 12. PythonQL and SQL Databases
+## 15. PythonQL and SQL Databases
 
-## 13. PythonQL and NoSQL Databases
+## 16. PythonQL and NoSQL Databases
+
+## 17. PythonQL and Apache Spark
