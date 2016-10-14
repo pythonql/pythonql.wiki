@@ -288,13 +288,15 @@ res = sum([ select num
         let num = try int(item) except 0 ])
 ```
 
-## 11. Nesting
+## 11. Subqueries and nesting
 
-## 12. Constructing results
+TDB
 
-## 13. Using windows
+## 12. Using windows
 
-## 14. PythonQL and Pandas
+TDB
+
+## 13. PythonQL and Pandas
 
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
 
@@ -322,8 +324,23 @@ res = [ select (t.a as a, t.b as b)
         where t.c > 10 ]
 ```
 
-## 15. PythonQL and SQL Databases
+## 14. PythonQL and SQL Databases
 
-## 16. PythonQL and NoSQL Databases
+We haven't build a real SQL Database wrapper yet, but in the meanwhile you can
+use libraries like psycopg2 or SQLAlchemy to get data from the database into an
+iterator, and then PythonQL can run on top of such iterator. 
 
-## 17. PythonQL and Apache Spark
+In the future we plan full-scale support of SQL databases, which will include
+sending queries to them when we see that a serious chunk of PythonQL can be
+performed at the source database.
+
+## 15. PythonQL and NoSQL Databases
+
+Again, we haven't built wrappers for NoSQL databases yet, so you need to get
+the data out yourself, then PythonQL will run on top of the data.
+
+## 16. PythonQL and Apache Spark
+
+We're planning to support Apache Spark in the future, including running queries
+on top of HDFS files. Actually, we're considering Apache Spark to be the only
+real way to massively parallelize PythonQL queries in the future.
