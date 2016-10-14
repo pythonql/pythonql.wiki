@@ -136,6 +136,8 @@ In fact the two previous examples had joins in them: we have two variable iterat
 Let's look at the case of left outer join. In this case we are iterating over <i>left</i> object, and there might be zero matches with the <i>right</i> objects. But in the case of no match we still want to keep the <i>left</i> object, and bind the right variable to a None. In PythonQL the <b>let</b> clause will help us:
 
 ```python
+#coding: pythonql
+
 result = [ (x,y)
            for x in range(1,10)
            let ys = [  y for y in range(1,10) 
@@ -160,6 +162,8 @@ that occur with the group by key.
 For example, the results of the following query is:
 
 ```python
+#coding: pythonql
+
 res = [ select x,y
         for x in range(1,5),
             y in range(1,5)
@@ -183,6 +187,8 @@ so that you can refer to the later in the query. For example let's take the quer
 squares of x. We can write such query as follows:
 
 ```python
+#coding: pythonql
+
 res = [ select x_squared, y
         for x in range(1,5),
             y in range(1,5)
@@ -195,6 +201,8 @@ res = [ select x_squared, y
 The <b>order by</b> clause in PythonQL works as expected, you can also order by expressions (but you can't give them names as in the <b>group by</b> clause). Here's a simple example:
 
 ```python
+#coding: pythonql
+
 res = [ select x,y
         for x in range(1,5),
             y in range(1,5)
