@@ -79,6 +79,35 @@ result = [ select (x, sum_y)
 
 We changed the <b>if</b> into <b>where</b> for the looks, if you wish you can keep using the <b>if</b> notation. We've added a <b>let</b> clause after the <b>group by</b>, which computes a new variable <i>sum_y</i> and assigns it the sum of <i>ys</i>. We added a filter on this sum with another <b>where</b> clause. Finally, we added the <b>select</b> keyword in the beginning: this is optional, you can construct the results without the <b>select</b>.
 
+## 3. PythonQL vs. Python comprehensions
+
+So, as we've seen above, PythonQL is a strict extension of Python comprehensions. Some queries that include grouping, sorting and other operations going on are impossible to do with pure comprehensions, but are easily done with PythonQL. Also, PythonQL includes other goodies, such as a <b>try/except</b> expression and path expressions. 
+
+The <b>try/except</b> is described later on, but the gist is that you can include a <b>try/except</b> in your query, which is very convenient when working with dirty data or using computations that can crash.
+
+Path expressions are very convenient when working with nested JSON or XML data. They are especially useful when dealing with semi-structured data. They're also described later, after the main query language.
+
+## 4. PythonQL vs. SQL
+
+SQL is the standard and most well-known query language for databases. PythonQL has a lot of similarities to SQL, but we believe it is much easier to work with and cleaner than SQL.
+
+The basics of the two languages are very similar:
+
+* select clause in SQL -> the constructor in PythonQL (also has an optional <b>select<b/> keyword)
+* from clause in SQL -> the <b>for</b> clause in PythonQL
+* where clause in SQL -> the <b>if</b> or <b>where</b> clause of PythonQL
+* order by in SQL -> <b>order by</b> in PythonQL
+* group by in SQL -> <b>group by</b> in PythonQL
+* having clause in SQL -> this is just a regular <b>if</b> or <b>where</b> clause in PythonQL
+* window in SQL -> there is a <b>window</b> clause in PythonQL
+
+There are of course a number of differences:
+
+* PythonQL is composable, the clauses can come in any order, as long as the first clause is a <b>select</b> and the next clause is some generator clause (<b>for</b>, <b>let</b> or <b>window</b>).
+* Expressions and subqueries can occur anywhere PythonQL. 
+* The <b>group by</b> clause in PythonQL creates nested structures, while SQL's only creates entities for aggregation functions. 
+
+
 ## 3. The Query expression
 
 Okay, we've seen the basics of the query expression in the examples above already. Let's dig a bit into the details. First of all, let's see what kind of query expressions there are. Since we modelled our queries after Python's comprehensions, the queries can occur exactly where the comprehension can be:
