@@ -19,6 +19,11 @@
 ### [15. PythonQL and NoSQL Databases](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#15-pythonql-and-nosql-databases)
 ### [16. PythonQL and Apache Spark & Hadoop](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#16-pythonql-and-apache-spark--hadoop)
 
+***
+***
+
+
+
 ## 1. Installing and running PythonQL
 
 The easiest way to install PythonQL is through Python's standard package manager.
