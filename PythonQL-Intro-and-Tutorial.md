@@ -1,6 +1,5 @@
 # Welcome to PythonQL
 
-***
 ## Contents:
 
 [1. Installing and running PythonQL](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#1-installing-and-running-pythonql)
