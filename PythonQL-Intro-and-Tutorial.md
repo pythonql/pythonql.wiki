@@ -1,5 +1,6 @@
 # Welcome to PythonQL
 
+***
 ## Contents:
 
 ### [1. Installing and running PythonQL](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#1-installing-and-running-pythonql)
@@ -19,7 +20,6 @@
 ### [15. PythonQL and NoSQL Databases](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#15-pythonql-and-nosql-databases)
 ### [16. PythonQL and Apache Spark & Hadoop](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#16-pythonql-and-apache-spark--hadoop)
 
-***
 ***
 
 
