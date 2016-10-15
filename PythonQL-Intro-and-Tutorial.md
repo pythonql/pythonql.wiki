@@ -3,7 +3,7 @@
 ***
 ## Contents:
 
-**** [1. Installing and running PythonQL](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#1-installing-and-running-pythonql)
+******** [1. Installing and running PythonQL](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#1-installing-and-running-pythonql)
 **** [2. First Queries](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#2-first-queries)
 **** [3. PythonQL vs Python's comprehensions](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#3-pythonql-vs-python-comprehensions)
 ### [4. PythonQL vs SQL](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#4-pythonql-vs-sql)
