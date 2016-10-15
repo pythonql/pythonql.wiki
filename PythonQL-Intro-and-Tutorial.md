@@ -328,7 +328,16 @@ res = [ select (t.a as a, t.b as b)
 
 We haven't build a real SQL Database wrapper yet, but in the meanwhile you can
 use libraries like psycopg2 or SQLAlchemy to get data from the database into an
-iterator, and then PythonQL can run on top of such iterator. 
+iterator, and then PythonQL can run on top of such iterator. We have a convenience
+function ```wrap_tuples(tuples,columns)``` that wraps a tuple iterator and provides
+a list of tuples with names. So you can do queries like:
+
+```python
+from pythonql.helpers import wrap_tuples
+
+res = [ select (t.name, t.salary) 
+        from wrap_tuples(tuple_source, ['name','salary']) ]
+```
 
 In the future we plan full-scale support of SQL databases, which will include
 sending queries to them when we see that a serious chunk of PythonQL can be
