@@ -69,7 +69,7 @@ Okay, once you got it all running, lets start making some queries. In PythonQL w
  [ f(x,y) for x in gen_1 for y in gen_2 if cond_1 ]
 ```
 
-In this comprehension variable <i>x</i> iterates over some iterable <i>gen_1</i>, and for each value of <i>x</i>, <i>y</i> iterates over <i>gen_2</i>. Then the pairs of values of <i>x</i> and <i>y</i> are filtered with <i>cond_i</i> in the <b>if</b> clause, and whatever remains is fed into a function <i>f(x,y)</i>. The results of this function, applied to the <i>x,y</i> pairs is returned as a list to the used.
+In this comprehension variable <i>x</i> iterates over some iterable <i>gen_1</i>, and for each value of <i>x</i>, <i>y</i> iterates over <i>gen_2</i>. Then the pairs of values of <i>x</i> and <i>y</i> are filtered with <i>cond_i</i> in the <b>if</b> clause, and whatever remains is fed into a function <i>f(x,y)</i>. The results of this function, applied to the <i>x,y</i> pairs is returned as a list to the user.
 
 So let's build a list of tuples <i>(x,y)</i>, where <i>x</i> is an even number from 1 to 8, <i>y</i> is an odd number from 1 to 7 and <i>x>y</i>:
 
