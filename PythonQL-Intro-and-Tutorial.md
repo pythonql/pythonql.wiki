@@ -391,3 +391,8 @@ the data out yourself, then PythonQL will run on top of the data.
 We're planning to support Apache Spark in the future, including running queries
 on top of HDFS files. Actually, we're considering Apache Spark to be the only
 real way to massively parallelize PythonQL queries in the future.
+
+## 17. Help/Bugs/Suggestions
+
+We have a mailing list running on Google groups where you can ask any questions,
+report bugs or make suggestions: https://groups.google.com/forum/#!forum/pythonql
