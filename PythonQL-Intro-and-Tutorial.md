@@ -297,7 +297,7 @@ db = [ {"region": [{"box": [1,2], "label":"lake" },
                    {"region": {"circle": [0.5,0.5,45], "label":"pond" }}] },
        {"region": {"box": [1,2], "label":"lake" }}]
 
-print (list(db ../ 'box'))
+print (list(db .// 'box'))
 ```
 
 The result of this step are all the values of key <i>'box'</i>, including one that contains a nested <i>'box'</i>:
