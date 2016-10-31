@@ -339,7 +339,7 @@ TDB
 
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
 
-We have defined two functions in the pythonql.pandas package:
+We have defined two functions in the pythonql.pandas_lib package:
 ```
 to_df( query_result, columns=[] )
 ```
@@ -354,7 +354,7 @@ fields of the records. Here is an example:
 
 ```python
 #coding: pythonql
-from pythonql.pandas import wrap_df
+from pythonql.pandas_lib import wrap_df
 
 df = someFunctionToCreateDataFrame()
 
