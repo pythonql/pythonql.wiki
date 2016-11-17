@@ -333,7 +333,7 @@ TDB
 
 ## 12. Using windows
 
-PythonQL has a powerful window clause, its quite a bit different from SQL's window, but it has the same power and we believe its much cleaner to understand. On the top level, we have two types of windows in PythonQL: the sliding window and tumbling window. Sliding window is the usual window folks think of all the time - the overlapping windows. But sometimes you want the opposite - you want to operate on windows that don't share any elements with other windows. PythonQL used tumbling windows for this case. 
+PythonQL has a powerful window clause, its quite a bit different from SQL's window, but it has the same power and we believe its much cleaner to understand. On the top level, we have two types of windows in PythonQL: the sliding window and tumbling window. Sliding window is the usual window folks think of all the time - the overlapping windows. But sometimes you want the opposite - you want to operate on windows that don't share any elements with other windows. PythonQL uses tumbling windows for this case. 
 
 Lets start with a simple example of a window. Let's run through a list of integers with a fixed sliding window of size five or less (when approaching the end of the sequence) and just compute the sum of the window at each step:
 
@@ -366,6 +366,32 @@ In this example we created a window variable ```w``` which binds to windows: eac
 The start variables and condition are pretty trivial: ```y``` binds to the first object in the window, ```s``` binds to the position of this object in the original list and the condition on when the window should be started is ```True```. This means we will start the window at each position.
 
 The end variables and condition is used to figure out when to end the window. Again, variable ```e``` binds to the position of the <b>end</b> object, and we finish the current window when ```e-s==2```, that is when the window reaches the size of 2. 
+
+Here we have used a simple condition on the positional variables of window's start and end. But we can place arbitrary conditions on the first, previous or following objects in the window as well. Let's start the windows only at even integers and end the window when the difference between the elements at the start and end of the window is greater than 2:
+
+```python
+#coding: pythonql
+
+x = [1,2,3,4,5,6,7]
+
+res = [ (y,sum(w) as sum)
+        for sliding window w in x
+        start y when y % 2 == 0
+        end z when z-y > 2 ]
+
+print(res)
+```
+
+The result will be:
+
+```python
+[{"y":2,"sum":14},
+ {"y":4,"sum":22},
+ {"y":6,"sum":13}]
+```
+
+So PythonQL allows for <b>current</b>, <b>previous</b>, and <b>following</b> objects to be used in the start/end conditions, as well as variables that bind to the current position of the start/end of the window. Finally, in the end condition, the <b>only</b> keyword signifies that the window should only be created when the condition holds (in the other case, the window will be created when the end of the original sequence is reached).
+
 
 ## 13. PythonQL and Pandas
 
