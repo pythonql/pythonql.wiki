@@ -340,7 +340,25 @@ Lets start with a simple example of a window. Let's run through a list of intege
 ```python
 #coding: pythonql
 
+x = [1,2,3,4,5,6,7]
 
+res = [ (y,sum(w) as sum)
+        for sliding window w in x
+        start y at s when True
+        end at e when e-s == 2 ]
+
+print(res)
+```
+
+will result in:
+```python
+[{"y":1,"sum ( w )":6},
+ {"y":2,"sum ( w )":9}, 
+ {"y":3,"sum ( w )":12}, 
+ {"y":4,"sum ( w )":15}, 
+ {"y":5,"sum ( w )":18}, 
+ {"y":6,"sum ( w )":13},
+ {"y":7,"sum ( w )":7}]
 ```
 
 ## 13. PythonQL and Pandas
