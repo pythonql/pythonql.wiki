@@ -361,6 +361,12 @@ will result in:
  {"y":7,"sum ( w )":7}]
 ```
 
+In this example we created a window variable ```w``` which binds to windows: each window is a list of objects (we could put tuples there for example, which is very convenient, and we'll show how to do it below). We control where the windows start and end using <b>start</b> and <b>end</b> window variables and conditions.
+
+The start variables and condition are pretty trivial: ```y``` binds to the first object in the window, ```s``` binds to the position of this object in the original list and the condition on when the window should be started is ```True```. This means we will start the window at each position.
+
+The end variables and condition is used to figure out when to end the window. Again, variable ```e``` binds to the position of the <b>end</b> object, and we finish the current window when ```e-s==2```, that is when the window reaches the size of 2. 
+
 ## 13. PythonQL and Pandas
 
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
