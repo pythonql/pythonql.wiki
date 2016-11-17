@@ -342,7 +342,7 @@ Lets start with a simple example of a window. Let's run through a list of intege
 
 x = [1,2,3,4,5,6,7]
 
-res = [ (y,sum(w) as sum)
+res = [ select (y,sum(w) as sum)
         for sliding window w in x
         start y at s when True
         end at e when e-s == 2 ]
@@ -374,7 +374,7 @@ Here we have used a simple condition on the positional variables of window's sta
 
 x = [1,2,3,4,5,6,7]
 
-res = [ (y,sum(w) as sum)
+res = [ select (y,sum(w) as sum)
         for sliding window w in x
         start y when y % 2 == 0
         end z when z-y > 2 ]
@@ -392,6 +392,28 @@ The result will be:
 
 So PythonQL allows for <b>current</b>, <b>previous</b>, and <b>following</b> objects to be used in the start/end conditions, as well as variables that bind to the current position of the start/end of the window. Finally, in the end condition, the <b>only</b> keyword signifies that the window should only be created when the condition holds (in the other case, the window will be created when the end of the original sequence is reached).
 
+Let's do a final example with a window over tuples, in this case the window really produces a sequence of tables. This could be useful for example in machine learning, where you want to train a model on a bunch of overlapping subsets of the original dataset:
+
+```python
+#coding: pythonql
+
+res = [ select (s, x)
+        for sliding window x in
+          (select (y,z)
+           for (y,z) in [(1,1), (2,2), (3,3),
+                         (4,4), (5,5), (6,6)])
+        start s when s.y % 2 == 1
+        only end e when e.y-s.y >= 2 ]
+
+print(res)
+```
+
+Will produce:
+
+```python
+[{"s":{"y":1,"z":1},"x":[ {"y":1,"z":1}, {"y":2,"z":2}, {"y":3,"z":3} ]}, 
+ {"s":{"y":3,"z":3},"x":[ {"y":3,"z":3}, {"y":4,"z":4}, {"y":5,"z":5} ]}]
+```
 
 ## 13. PythonQL and Pandas
 
