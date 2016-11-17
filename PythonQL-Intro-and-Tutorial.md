@@ -333,7 +333,15 @@ TDB
 
 ## 12. Using windows
 
-TDB
+PythonQL has a powerful window clause, its quite a bit different from SQL's window, but it has the same power and we believe its much cleaner to understand. On the top level, we have two types of windows in PythonQL: the sliding window and tumbling window. Sliding window is the usual window folks think of all the time - the overlapping windows. But sometimes you want the opposite - you want to operate on windows that don't share any elements with other windows. PythonQL used tumbling windows for this case. 
+
+Lets start with a simple example of a window. Let's run through a list of integers with a fixed sliding window of size five or less (when approaching the end of the sequence) and just compute the sum of the window at each step:
+
+```python
+#coding: pythonql
+
+
+```
 
 ## 13. PythonQL and Pandas
 
