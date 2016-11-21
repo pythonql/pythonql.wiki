@@ -329,7 +329,29 @@ res = sum([ select num
 
 ## 11. Subqueries and nesting
 
-TDB
+As you might have already noticed, arbitrary expressions can be used in many places in PythonQL, including the binding sequences in the <b>for</b>, <b>let</b>, <b>window</b> clauses and in the <b>select</b> clause. So, naturally, anywhere an expression is used a nested query can be used as well. We have already seen some nested queries in examples above, for instance in the join examples.
+
+But you can also create nested structures quite easily with PythonQL. For example, its quite easy to construct nested JSON objects. Lets iterate over some integers and build up sequence objects, where the sequence starts at each integer, and for each sequence we create nested <i>item</i> objects:
+
+```python
+#coding: pythonql
+
+res = [ select {"sequence_start": i,
+                "sequence": [ select {"item":k}
+                              for k in range(i,i+5) ]}
+        for i in [1,3,5]]
+print(res)
+```
+
+The output of this script will be:
+```python
+[{'sequence': [{'item': 1}, {'item': 2}, {'item': 3}, {'item': 4}, {'item': 5}], 
+  'sequence_start': 1}, 
+ {'sequence': [{'item': 3}, {'item': 4}, {'item': 5}, {'item': 6}, {'item': 7}], 
+  'sequence_start': 3}, 
+ {'sequence': [{'item': 5}, {'item': 6}, {'item': 7}, {'item': 8}, {'item': 9}], 
+  'sequence_start': 5}]
+```
 
 ## 12. Using windows
 
