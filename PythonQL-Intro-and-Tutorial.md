@@ -203,7 +203,7 @@ For example, the results of the following query is:
 ```python
 #coding: pythonql
 
-res = [ select x,y
+res = [ select (x,y)
         for x in range(1,5),
             y in range(1,5)
         where x > y
