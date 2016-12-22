@@ -228,7 +228,7 @@ squares of x. We can write such query as follows:
 ```python
 #coding: pythonql
 
-res = [ select x_squared, y
+res = [ select (x_squared, y)
         for x in range(1,5),
             y in range(1,5)
         where x > y
@@ -242,7 +242,7 @@ The <b>order by</b> clause in PythonQL works as expected, you can also order by 
 ```python
 #coding: pythonql
 
-res = [ select x,y
+res = [ select (x,y)
         for x in range(1,5),
             y in range(1,5)
         where x > y
