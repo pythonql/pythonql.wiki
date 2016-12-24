@@ -24,7 +24,7 @@
 
 [11. Subqueries and Nesting](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#11-subqueries-and-nesting)
 
-[12. Pattern Matching]
+[12. Pattern Matching](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#12-pattern-matching)
 
 [13. Using Windows](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#13-using-windows)
 
