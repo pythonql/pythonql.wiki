@@ -24,17 +24,19 @@
 
 [11. Subqueries and Nesting](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#11-subqueries-and-nesting)
 
-[12. Using Windows](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#12-using-windows)
+[12. Pattern Matching]
 
-[13. PythonQL and Pandas](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#13-pythonql-and-pandas)
+[13. Using Windows](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#13-using-windows)
 
-[14. PythonQL and SQL Databases](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#14-pythonql-and-sql-databases)
+[14. PythonQL and Pandas](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#14-pythonql-and-pandas)
 
-[15. PythonQL and NoSQL Databases](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#15-pythonql-and-nosql-databases)
+[15. PythonQL and SQL Databases](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#15-pythonql-and-sql-databases)
 
-[16. PythonQL and Apache Spark & Hadoop](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#16-pythonql-and-apache-spark--hadoop)
+[16. PythonQL and NoSQL Databases](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#16-pythonql-and-nosql-databases)
 
-[17. Help / Bugs / Suggestions](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#17-helpbugssuggestions)
+[17. PythonQL and Apache Spark & Hadoop](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#17-pythonql-and-apache-spark--hadoop)
+
+[18. Help / Bugs / Suggestions](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#18-helpbugssuggestions)
 ***
 
 
@@ -353,7 +355,55 @@ The output of this script will be:
   'sequence_start': 5}]
 ```
 
-## 12. Using windows
+## 12. Pattern Matching
+
+When working with nested and semi-structured data, sometimes its very convenient to match whole structures against input data. PythonQL provides a pattern matching mechanism with exact match (when you want the whole pattern to match exactly with the data) and partial match (say you just need to rip out a specific structure, but don't care if other fields are present in the data).
+
+The pattern matching syntax also allows for extracting data into variables and specifying filter conditions right in the pattern. Let's create a simple example of pattern matching. We have a collection of people:
+
+```python
+people = [ {'first':'John', 'last':'Doe', 'age':30, 'address' : {'city':'San Jose', 'zipcode':92122}},
+  {'first':'Daniela', 'last':'Kleene', 'age':40, 'address' : {'city':'San Jose', 'street':'Main', zipcode:92314}},
+  {'first':'Jerry', 'last':'Lee', 'age':50, 'occupation':'Engineer', 'address' : {'city':'San Jose', zipcode:93213}}
+]
+```
+
+There is some variation in structure among these records, Daniela has an extra <i>street</i> field, that other records don't contain. Jerry has an <i>occupation</i> field. Let's start with a partial match pattern first. The query above will match all the records and extract the last name and zipcode of all folks over 25 year old living in San Jose:
+
+```python
+res = [ select (l, z)
+        match {
+         "last_name" : as l,
+         "age" : as a where a > 25,
+         "address" : {
+             "city" : "San Jose",
+             "zipcode" : as z
+          }
+        } as x in people ]
+```
+
+As you can see such pattern matching is pretty convenient, when working with nested JSON structures.
+
+Now suppose we need to find records that have exactly the same fields as the pattern, the following
+pattern matching query will do the job:
+
+```python
+res = [  select x
+          match {
+            "last_name" : as _,
+            "first_name" : as _,
+            "age" : as a where a > 25,
+            "address" : {
+               "city" : as _,
+               "zipcode" : as _
+            }
+          } as x in people ]
+]
+```
+
+This query will only match the first record in the people list. These types of queries can be very useful in a scenario, when you have a lot of incomplete records in your JSON database, and you need to query only the complete ones.
+
+## 13. Using windows
 
 PythonQL has a powerful window clause, its quite a bit different from SQL's window, but it has the same power and we believe its much cleaner to understand. On the top level, we have two types of windows in PythonQL: the sliding window and tumbling window. Sliding window is the usual window folks think of all the time - the overlapping windows. But sometimes you want the opposite - you want to operate on windows that don't share any elements with other windows. PythonQL uses tumbling windows for this case. 
 
@@ -437,7 +487,7 @@ Will produce:
  {"s":{"y":3,"z":3},"x":[ {"y":3,"z":3}, {"y":4,"z":4}, {"y":5,"z":5} ]}]
 ```
 
-## 13. PythonQL and Pandas
+## 14. PythonQL and Pandas
 
 So far we have minimal integration of PythonQL with pandas, but it's already quite convenient.
 
@@ -465,7 +515,7 @@ res = [ select (t.a as a, t.b as b)
         where t.c > 10 ]
 ```
 
-## 14. PythonQL and SQL Databases
+## 15. PythonQL and SQL Databases
 
 We haven't build a real SQL Database wrapper yet, but in the meanwhile you can
 use libraries like psycopg2 or SQLAlchemy to get data from the database into an
@@ -484,18 +534,18 @@ In the future we plan full-scale support of SQL databases, which will include
 sending queries to them when we see that a serious chunk of PythonQL can be
 performed at the source database.
 
-## 15. PythonQL and NoSQL Databases
+## 16. PythonQL and NoSQL Databases
 
 Again, we haven't built wrappers for NoSQL databases yet, so you need to get
 the data out yourself, then PythonQL will run on top of the data.
 
-## 16. PythonQL and Apache Spark & Hadoop
+## 17. PythonQL and Apache Spark & Hadoop
 
 We're planning to support Apache Spark in the future, including running queries
 on top of HDFS files. Actually, we're considering Apache Spark to be the only
 real way to massively parallelize PythonQL queries in the future.
 
-## 17. Help/Bugs/Suggestions
+## 18. Help/Bugs/Suggestions
 
 We have a mailing list running on Google groups where you can ask any questions,
 report bugs or make suggestions: https://groups.google.com/forum/#!forum/pythonql
