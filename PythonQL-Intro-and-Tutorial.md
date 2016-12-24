@@ -362,9 +362,12 @@ When working with nested and semi-structured data, sometimes its very convenient
 The pattern matching syntax also allows for extracting data into variables and specifying filter conditions right in the pattern. Let's create a simple example of pattern matching. We have a collection of people:
 
 ```python
-people = [ {'first':'John', 'last':'Doe', 'age':30, 'address' : {'city':'San Jose', 'zipcode':92122}},
-  {'first':'Daniela', 'last':'Kleene', 'age':40, 'address' : {'city':'San Jose', 'street':'Main', zipcode:92314}},
-  {'first':'Jerry', 'last':'Lee', 'age':50, 'occupation':'Engineer', 'address' : {'city':'San Jose', zipcode:93213}}
+people = [ {'first':'John', 'last':'Doe', 'age':30,
+             'address' : {'city':'San Jose', 'zipcode':92122}},
+           {'first':'Daniela', 'last':'Kleene', 'age':40, 
+             'address' : {'city':'San Jose', 'street':'Main', zipcode:92314}},
+           {'first':'Jerry', 'last':'Lee', 'age':50, 'occupation':'Engineer', 
+             'address' : {'city':'San Jose', zipcode:93213}}
 ]
 ```
 
