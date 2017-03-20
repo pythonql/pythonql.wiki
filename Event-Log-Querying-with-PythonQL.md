@@ -9,7 +9,18 @@ However, when your data about a customer is a stream of heterogenous events from
 # What does the data look like?
 Event log data can be stored as relational or XML or even JSON data. The actual format doesn't matter that much, the issues of going from one format to another are rather trivial, compared to the difficulties one might encounter actually querying these data sets. So usually you would have a different schema for each different event type. In a relational database each different event type could have its own table, in JSON or XML storage they could all live in a single collection.
 
-Let's focus on the logical part of the data and highlight the challenges that we'll face processing this data. We can model the data as if its already in Python's memory with the named tuples. So 
+Let's focus on the logical part of the data and highlight the challenges that we'll face processing this data. We can model the data as if its already in Python's memory with the named tuples. So let take an artificial case from banking, where we focus on customer facing business processes and mix in a little bit of banks internal business processes. So we'll be interested in the following events:
+
+* Customer opening an account with the bank
+* Customer depositing/withdrawing money
+* Customer applying for a loan
+* Bank approving a loan
+* Bank paying out a loan
+* Customer making a repayment on a loan
+* Bank's collection department contacting customer
+* Customer closing an account with the bank
+
+
 
 # What types of queries are there?
 
