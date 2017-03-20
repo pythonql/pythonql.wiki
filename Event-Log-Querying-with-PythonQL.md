@@ -31,8 +31,8 @@ address = namedtuple('address',['street','city','state','zip'])
 
 open_account('open', 1, '2015-01-16', client_data('John', 'Smith', '1968-12-05',
                                         address('10 Main st.','Austin','TX',81234)))
-open_account('open', 1, '2015-01-16', client_data('John', 'Smith', '1968-12-05',
-                                        address('10 Main st.','Austin','TX',81234)))
+open_account('open', 2, '2015-05-23', client_data('Mike', 'Leery', '1974-08-29',
+                                        address('1043 Grand','San Francisco','CA',90841)))
 ```
 
 # What types of queries are there?
