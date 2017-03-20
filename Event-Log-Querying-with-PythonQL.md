@@ -21,6 +21,9 @@ Let's focus on the logical part of the data and highlight the challenges that we
 * Customer closing an account with the bank
 
 So lets do a few examples of different events. Let's start with customers opening up accounts.
+When opening their accounts, customers provide their personal data, we include it in the events.
+Let's define the named tuples for the open account events and the client data and client address
+fields.
 
 ```python
 from collections import namedtuple
