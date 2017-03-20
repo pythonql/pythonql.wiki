@@ -20,7 +20,20 @@ Let's focus on the logical part of the data and highlight the challenges that we
 * Bank's collection department contacting customer
 * Customer closing an account with the bank
 
+So lets do a few examples of different events. Let's start with customers opening up accounts.
 
+```python
+from collections import namedtuple
+
+open_account = namedtuple('open',['event_name','client_id','date','client_data'])
+client_data = namedtuple('client_data',['firstName','lastName','birthdate','address'])
+address = namedtuple('address',['street','city','state','zip'])
+
+open_account('open', 1, '2015-01-16', client_data('John', 'Smith', '1968-12-05',
+                                        address('10 Main st.','Austin','TX',81234)))
+open_account('open', 1, '2015-01-16', client_data('John', 'Smith', '1968-12-05',
+                                        address('10 Main st.','Austin','TX',81234)))
+```
 
 # What types of queries are there?
 
