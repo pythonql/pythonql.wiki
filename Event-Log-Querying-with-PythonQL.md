@@ -62,9 +62,21 @@ within it, as long as we are okay for them belonging to a single event. For exam
 a single one is probably a bad idea.
 
 
-# What types of queries are there?
+# What would the queries look like?
 
-## Basic reporting queries
+First of all, we need to figure out what kind of queries we'll need to run. The event logs provide us with such rich data, that we can do some really powerful things with it. But some queries will be much easier to express and will run a lot more efficiently than others.
+
+Traditionally, the simplest queries are selections. I.e. we select all or some types of events that belong to a particular customer or a group of customers. We will give an example of such queries as a warm up. But we want to focus on much more useful queries.
+
+Aggregation and basic reporting comes next. Here start with a simple query to compute the balance of a customer for a specific date, and then generate a small report of average balance for each state.
+
+Then we look at complex ad-hoc queries that test various hypothesis. For example we 
+
+The last group of queries are process mining queries. Process mining is a new approach toward analyzing business processed via event logs. 
+
+## Selection queries
+
+## Aggregation and basic reporting queries
 
 ## Complex ad-hoc queries
 
