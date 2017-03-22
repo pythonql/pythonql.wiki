@@ -79,7 +79,7 @@ The last group of queries are process mining queries. Process mining is a new ap
 Lets collect all of the events of a particular client:
 
 ```python
-res = [ select e for e in events where e.client_id = 1 ]
+res = [ select e for e in events where e.client_id == 1 ]
 ```
 
 As you can see, this is a pretty simple query. Now let's get the
