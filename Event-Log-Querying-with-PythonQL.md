@@ -29,20 +29,38 @@ fields.
 from collections import namedtuple
 from datetime import date
 
-open_account = namedtuple('open',['event_name','client_id','date','client_data'])
-client_data = namedtuple('client_data',['firstName','lastName','birthdate','address'])
-address = namedtuple('address',['street','city','state','zip'])
+open_account_e = namedtuple('open',['event_name','client_id','date','client_data'])
+client_data_e = namedtuple('client_data',['firstName','lastName','birthdate','address'])
+address_e = namedtuple('address',['street','city','state','zip'])
 
-e_1 = open_account('open', 1, date(2015,1,16), 
+e_1 = open_account_e('open', 1, date(2015,1,16), 
                      client_data('John', 'Smith', date(1968,12,5),
                           address('10 Main st.','Austin','TX',81234)))
-e_2 = open_account('open', 2, date(2015,5,23), 
+e_2 = open_account_e('open', 2, date(2015,5,23), 
                      client_data('Mike', 'Leery', date(1974,8,29),
                           address('1043 Grand','San Francisco','CA',90841)))
 ```
 
 We have created two open account events _e_1_ and _e_2_. All our events will have an _event_name_ field which
-signifies the type of event we are dealing with, a _client_id_ and a _date_ field.
+signifies the type of event we are dealing with, a _client_id_ and a _date_ field. Lets do one more event type, a bank's
+collection department contacting the client:
+
+```python
+collection_e = namedtuple('collection',['event_name','client_id','date','dialogue'])
+
+e_1 = collection('collection', 1, date(2016,10,15),
+                  [ {"operator":"Hi sir, we're calling you about your loan"},
+                    {"client":"Oh yes, I forgot to make the payment"},
+                    {"operator":"Will you be able to make the payment soon?"},
+                    {"client":"Yes, I will make the payment today"},
+                    {"operator":"Thank you and have a good day!"} ])
+```
+
+We have created a collection event, which contains a dialogue between the operator and the client. The dialog is a
+list of utterances made by the operator or the client. So the event may include arbitrary complex data structures
+within it, as long as we are okay for them belonging to a single event. For example bundling all collection events into
+a single one is probably a bad idea.
+
 
 # What types of queries are there?
 
