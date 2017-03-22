@@ -143,6 +143,7 @@ import numpy as np
   # Group by state
   group by state
 ]
+```
 
 ## Complex ad-hoc queries
 
