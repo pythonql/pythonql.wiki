@@ -70,11 +70,32 @@ Traditionally, the simplest queries are selections. I.e. we select all or some t
 
 Aggregation and basic reporting comes next. Here start with a simple query to compute the balance of a customer for a specific date, and then generate a small report of average balance for each state.
 
-Then we look at complex ad-hoc queries that test various hypothesis. For example we 
+Then we look at complex ad-hoc queries that test various hypothesis. For example we will test whether folks that 
 
-The last group of queries are process mining queries. Process mining is a new approach toward analyzing business processed via event logs. 
+The last group of queries are process mining queries. Process mining is a new approach toward analyzing business processes via event logs. We will model our process as a linear process and will compute conversion rates for each state of the process.
 
 ## Selection queries
+
+Lets collect all of the events of a particular client:
+
+```python
+res = [ select e for e in events where e.client_id = 1 ]
+```
+
+As you can see, this is a pretty simple query. Now let's get the
+customer journeys of all clients living in San Francisco. This is actually a pretty hard query, because
+the address information is present only in the _open_account_ events.
+
+```python
+res = [ select e
+        for e in events
+        group by e.client id
+        where [select e2
+               for e2 in e
+               where e2.event_name == 'open_account' and
+                     e2.client_data.address.city == 'San Francisco']
+       ]
+```
 
 ## Aggregation and basic reporting queries
 
