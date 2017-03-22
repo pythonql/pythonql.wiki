@@ -27,16 +27,20 @@ fields.
 
 ```python
 from collections import namedtuple
+from datetime import date
 
 open_account = namedtuple('open',['event_name','client_id','date','client_data'])
 client_data = namedtuple('client_data',['firstName','lastName','birthdate','address'])
 address = namedtuple('address',['street','city','state','zip'])
 
-open_account('open', 1, '2015-01-16', client_data('John', 'Smith', '1968-12-05',
+e_1 = open_account('open', 1, date(2015,1,16), client_data('John', 'Smith', date(1968,12,5),
                                         address('10 Main st.','Austin','TX',81234)))
-open_account('open', 2, '2015-05-23', client_data('Mike', 'Leery', '1974-08-29',
+e_2 = open_account('open', 2, date(2015,05,23), client_data('Mike', 'Leery', date(1974,08,29),
                                         address('1043 Grand','San Francisco','CA',90841)))
 ```
+
+We have created two open account events _e_1_ and _e_2_. All our events will have an _event_name_ field which
+signifies the type of event we are dealing with, a _client_id_ and a _date_ field.
 
 # What types of queries are there?
 
