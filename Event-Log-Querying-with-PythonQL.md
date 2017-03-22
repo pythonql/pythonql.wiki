@@ -109,10 +109,10 @@ We have seen how we can select individual journeys or groups of journeys for fur
   group by e.client_id as client_id
   let balance = sum([ select e2.amount 
                      for e2 in e 
-                     where e.event_name in ['deposit','loan_payment']]) -
+                     where e.event_name in ['deposit','loan']]) -
                 sum([ select e2.amount 
                      for e2 in e 
-                     where e.event_name in ['withdrawal', 'loan_repayment']])
+                     where e.event_name in ['withdrawal', 'repayment']])
 ]
 ```
 
@@ -130,10 +130,10 @@ import numpy as np
   group by e.client_id as client_id
   let balance = sum([ select e2.amount 
                      for e2 in e 
-                     where e.event_name in ['deposit','loan_payment']]) -
+                     where e.event_name in ['deposit','loan']]) -
                 sum([ select e2.amount 
                      for e2 in e 
-                     where e.event_name in ['withdrawal', 'loan_repayment']])
+                     where e.event_name in ['withdrawal', 'repayment']])
 
   # Extract the state
   let state = [select e2.client_data.address.state as state 
@@ -146,6 +146,61 @@ import numpy as np
 ```
 
 ## Complex ad-hoc queries
+
+Lets try some interesting ad-hoc queries that also require us to look at some patterns in the event sequences. We will expand on this further in the next section, but for now lets analyse this scenario. Suppose we are exploring our churn rate and we suspect that the collection department may be responsible for customer churn by communicating too often with the customers. Lets select customers that didn't pay the loan on time, got a large amount of calls from collections, then payed out the loan, but closed the account within one month of loan repayment. And we'll compare the churn rate of these customers with the churn rate of cust.
+
+So this will be a pretty complex query, let's do with a number of steps:
+
+1. Group event log data by client_id
+2. Count the number of collection calls, they all need to happen before repayment event
+3. Filter out the customers who didn't repay the loan
+4. Filter out the customers who didn't close the account within one month after this
+5. Compare to the average churn rate
+
+```python
+[ # We will return churn_rates and number of customers for each
+  # number of collection calls, with 0 - being customer that didn't
+  # receive any
+
+  select n_calls, n_custs, churn_rate
+  
+  # Group log data by client_id
+
+  for e in events
+  group by e.client_id as client_id
+
+  # Compute the maximum number of collection calls before repayment
+  # We will use a window query here to collect sequences of collection
+  # events and then to pick the last such sequence
+
+  n_calls = [ select len(w)
+                  for sliding window w in [ select e2
+                                            for e2 in e
+                                            where e2.event_name 
+                                               in ['collection','repayment']]
+                  start when True
+                  end w_end when w_end.event_name == 'repayment' ][0]
+
+  # Let's only keep those who paid all their loans 
+
+  where len([select e2 for e2 in e where e.event_name=='loan']) ==
+        len([select e2 for e2 in e where e.event_name=='repayment'])
+
+  # Lets now group the clients by number of calls
+  group by n_calls
+  
+  # Compute the size of each group
+  n_custs = len(e)
+
+  # For each group, compute the number of customers who closed their accounts
+  n_churned = len([ select cj
+                    for cj in e
+                    where [select e2 for e2 in cj where e2.event_name == 'close']])
+
+  # Compute the churn rate
+  churn_rate = n_churned / n_custs
+]
+```
 
 ## Process mining queries
 
