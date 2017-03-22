@@ -89,9 +89,9 @@ the address information is present only in the _open_account_ events.
 ```python
 res = [ select e
         for e in events
-        group by e.client id
+        group by e.client id as journey
         where [select e2
-               for e2 in e
+               for e2 in journey
                where e2.event_name == 'open_account' and
                      e2.client_data.address.city == 'San Francisco']
        ]
