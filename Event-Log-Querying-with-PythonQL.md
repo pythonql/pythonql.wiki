@@ -79,7 +79,7 @@ The last group of queries are process mining queries. Process mining is a new ap
 Lets collect all of the events of a particular client:
 
 ```python
-res = [ select e for e in events where e.client_id == 1 ]
+[ select e for e in events where e.client_id == 1 ]
 ```
 
 As you can see, this is a pretty simple query. Now let's get the
@@ -87,19 +87,30 @@ customer journeys of all clients living in San Francisco. This is actually a pre
 the address information is present only in the _open_account_ events.
 
 ```python
-res = [ select e
-        for e in events
-        group by e.client id as journey
+[ select e
+  for e in events
+  group by e.client_id
         where [select e2
-               for e2 in journey
+               for e2 in e
                where e2.event_name == 'open_account' and
                      e2.client_data.address.city == 'San Francisco']
-       ]
+]
 ```
 
 As you can see, queries that select customer journeys on some fields that are only present in certain events are certainly doable, but are not that convenient to express and are usually rather inefficient. So its wise to build some pre-aggregated view of customer journeys and to bring out these fields to the customer journey level. Then you won't need to first fish out this data from some event in the customer journey, before doing the selection. But of course this is only possible once you know which fields need to be in the queries, so we always need the ability to query raw event data and to be able to formulate such conditions rather easily.
 
 ## Aggregation and basic reporting queries
+
+We have seen how we can select individual journeys or groups of journeys for further analysis. But lets do the analysis right inside our queries. The simplest aggregation query is to compute the balance of each of our customers. The savings balance will be the sum of deposit transactions and received loans minus withdraws and loan repayments:
+
+```python
+[ select client_id, balance
+  for e in events
+  group by e.client_id as client_id
+  let balance = sum([ select e2.amount for e2 in e where e.event_name in ['deposit','loan_payment']]) -
+                sum([ select e2.amount for e2 in e where e.event_name in ['withdrawal', 'loan_repayment']])
+]
+```
 
 ## Complex ad-hoc queries
 
