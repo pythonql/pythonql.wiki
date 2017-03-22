@@ -147,7 +147,7 @@ import numpy as np
 
 ## Complex ad-hoc queries
 
-Lets try some interesting ad-hoc queries that also require us to look at some patterns in the event sequences. We will expand on this further in the next section, but for now lets analyse this scenario. Suppose we are exploring our churn rate and we suspect that the collection department may be responsible for customer churn by communicating too often with the customers. Lets select customers that didn't pay the loan on time, got a large amount of calls from collections, then payed out the loan, but closed the account within one month of loan repayment. And we'll compare the churn rate of these customers with the churn rate of cust.
+Lets try some interesting ad-hoc queries that also require us to look at some patterns in the event sequences. We will expand on this further in the next section, but for now lets analyse this scenario. Suppose we are exploring our churn rate and we suspect that the collection department may be responsible for customer churn by communicating too often with the customers. Lets select customers that didn't pay the loan on time, got a large amount of calls from collections, then payed out the loan, but closed the account eventually. And we'll compare the churn rates of these customers.
 
 So this will be a pretty complex query, let's do with a number of steps:
 
@@ -155,7 +155,7 @@ So this will be a pretty complex query, let's do with a number of steps:
 2. Count the number of collection calls, they all need to happen before repayment event
 3. Filter out the customers who didn't repay the loan
 4. Filter out the customers who didn't close the account within one month after this
-5. Compare to the average churn rate
+5. Compute the churn rate for each group
 
 ```python
 [ # We will return churn_rates and number of customers for each
