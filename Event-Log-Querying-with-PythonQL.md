@@ -97,6 +97,8 @@ res = [ select e
        ]
 ```
 
+As you can see, queries that select customer journeys on some fields that are only present in certain events are certainly doable, but are not that convenient to express and are usually rather inefficient. So its wise to build some pre-aggregated view of customer journeys and to bring out these fields to the customer journey level. Then you won't need to first fish out this data from some event in the customer journey, before doing the selection. But of course this is only possible once you know which fields need to be in the queries, so we always need the ability to query raw event data and to be able to formulate such conditions rather easily.
+
 ## Aggregation and basic reporting queries
 
 ## Complex ad-hoc queries
