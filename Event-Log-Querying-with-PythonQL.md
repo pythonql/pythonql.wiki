@@ -101,16 +101,48 @@ As you can see, queries that select customer journeys on some fields that are on
 
 ## Aggregation and basic reporting queries
 
-We have seen how we can select individual journeys or groups of journeys for further analysis. But lets do the analysis right inside our queries. The simplest aggregation query is to compute the balance of each of our customers. The savings balance will be the sum of deposit transactions and received loans minus withdraws and loan repayments:
+We have seen how we can select individual journeys or groups of journeys for further analysis. But lets do the analysis right inside our queries. The simplest aggregation query is to compute the balance of each of our customers (its an aggregation within the customer journey). The savings balance will be the sum of deposit transactions and received loans minus withdraws and loan repayments:
 
 ```python
 [ select client_id, balance
   for e in events
   group by e.client_id as client_id
-  let balance = sum([ select e2.amount for e2 in e where e.event_name in ['deposit','loan_payment']]) -
-                sum([ select e2.amount for e2 in e where e.event_name in ['withdrawal', 'loan_repayment']])
+  let balance = sum([ select e2.amount 
+                     for e2 in e 
+                     where e.event_name in ['deposit','loan_payment']]) -
+                sum([ select e2.amount 
+                     for e2 in e 
+                     where e.event_name in ['withdrawal', 'loan_repayment']])
 ]
 ```
+
+Again, such aggregates should be pre-computed for any reasonable bank, however one can never precompute
+all possible aggregates that might interest your analysts from the event logs, so sometimes these queries
+need to be run against raw log data. Here is a bit more complex query that looks like a real reporting query: let's compute the average balance of bank's customers per each state:
+
+```python
+import numpy as np
+
+[ select state, np.mean(balance)
+  
+  # First we compute the balance of each customer
+  for e in events
+  group by e.client_id as client_id
+  let balance = sum([ select e2.amount 
+                     for e2 in e 
+                     where e.event_name in ['deposit','loan_payment']]) -
+                sum([ select e2.amount 
+                     for e2 in e 
+                     where e.event_name in ['withdrawal', 'loan_repayment']])
+
+  # Extract the state
+  let state = [select e2.client_data.address.state as state 
+               for e2 in e 
+               where e2.event_name == 'open_account'][0]
+
+  # Group by state
+  group by state
+]
 
 ## Complex ad-hoc queries
 
