@@ -236,4 +236,5 @@ Lets process each customer in turn and fill out this structure:
   let count = len(e3)
   let result = {name : count}
   group by loan_number
-]```
+]
+```
