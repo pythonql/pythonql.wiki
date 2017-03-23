@@ -248,3 +248,11 @@ Lets process each customer in turn and fill out this structure:
   group by loan_number
 ]
 ```
+
+# Conclusion
+
+Event Log data model is incredibly useful and captures all the information we need to analyze our business processes and customer experience. However its challenging to make maximal use out of it. We believe the best approach is to:
+
+* Build and maintain a number of pre-aggregated views that simplify common queries
+* If the event log is small enough - query raw event log directly with a tool like PythonQL
+* If the event log has grown very large - use a relational database to select relevant logs, then analyze them in PythonQL
