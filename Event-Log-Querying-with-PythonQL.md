@@ -174,12 +174,12 @@ So this will be a pretty complex query, let's do with a number of steps:
   # events and then to pick the last such sequence
 
   n_calls = [ select len(w)
-                  for sliding window w in [ select e2
-                                            for e2 in e
-                                            where e2.event_name 
-                                               in ['collection','repayment']]
-                  start when True
-                  end w_end when w_end.event_name == 'repayment' ][0]
+              for sliding window w in [ select e2
+                                        for e2 in e
+                                        where e2.event_name 
+                                           in ['collection','repayment']]
+              start when True
+              end w_end when w_end.event_name == 'repayment' ][-1]
 
   # Let's only keep those who paid all their loans 
 
@@ -202,6 +202,22 @@ So this will be a pretty complex query, let's do with a number of steps:
 ]
 ```
 
+So we went through a pretty tough query, but the good news is that these queries are
+quite doable and still rather declarative and easy to understand. So they won't be too
+much to expect from a data scientist when he needs to test some hypotheses about the data.
+
 ## Process mining queries
+
+The final set of queries deals with process mining. We don't really have a complicated process with
+many different steps here, but we can look at repeat loan applications and map out the number of
+customers going through this process.
+
+So let's consider customers who apply for and take out loans. We're interested in the following events then:
+_apply_, _loan_, _repayment_. And we'd like to build the following structure as the result of the query:
+
+```python
+[{"loan_number":1, "n_applied":350, "n_issued":200, "n_repaid":100"}, {"loan_number":2, ...}, ...]
+```
+
 
 # How would the overall architecture look like?
