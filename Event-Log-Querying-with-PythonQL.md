@@ -213,11 +213,27 @@ many different steps here, but we can look at repeat loan applications and map o
 customers going through this process.
 
 So let's consider customers who apply for and take out loans. We're interested in the following events then:
-_apply_, _loan_, _repayment_. And we'd like to build the following structure as the result of the query:
+_apply_, _loan_, _repayment_. And we'd like to build the following structure as the result of the query.
 
 ```python
-[{"loan_number":1, "n_applied":350, "n_issued":200, "n_repaid":100"}, {"loan_number":2, ...}, ...]
+[{"loan_number":1, "result":[{"applied":350}, {"issued":200}, {"repaid":100"}]}, 
+ {"loan_number":2, ...}, 
+ ...]
 ```
 
+Lets process each customer in turn and fill out this structure:
 
-# How would the overall architecture look like?
+```python
+[
+  select {"loan_number":loan_number, "result":result}
+  for e in events
+  group by client_id
+  for e3 in [ select e2.event_name as name, i//3 as loan_number
+                   for e2 in e
+                   where e2.event_name in ['apply','loan','repayment']]
+                   count i]
+  group by e3.name as name, e3.loan_number as loan_number
+  let count = len(e3)
+  let result = {name : count}
+  group by loan_number
+]```
