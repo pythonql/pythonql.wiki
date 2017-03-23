@@ -226,15 +226,25 @@ Lets process each customer in turn and fill out this structure:
 ```python
 [
   select {"loan_number":loan_number, "result":result}
+
+  # Group the events by client_id
   for e in events
   group by client_id
+
+  # Select only the events we're interested and assign loan numbers to them
   for e3 in [ select e2.event_name as name, i//3 as loan_number
                    for e2 in e
                    where e2.event_name in ['apply','loan','repayment']]
                    count i]
+
+  # Group by event name and loan number, and count the number of such clients
   group by e3.name as name, e3.loan_number as loan_number
   let count = len(e3)
+
+  # Create the result structure
   let result = {name : count}
+
+  # Group by the loan number
   group by loan_number
 ]
 ```
