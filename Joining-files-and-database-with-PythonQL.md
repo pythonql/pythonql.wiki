@@ -59,12 +59,12 @@ csv_data = wrap_df( read_csv('myfile.csv'))
 
 # Use the tables and csv file in the query:
 
-res = [select (x,p,m)
+res = [select (c,p,m)
        for c in table1
        for p in table2
        for m in csv_data
        where c.id == p.client_id and m.product_id == p.id and hint('index','p','m')
-       group by x, p
+       group by c, p
      ]
 ```
 Notice that we have added a query hint at the end of the query, which specifies that the
