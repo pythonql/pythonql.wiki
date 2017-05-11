@@ -557,7 +557,7 @@ table2 = PostgresTable(engine,table_name='product',schema_name='products')
 
 # Use the tables in your query:
 
-res = [select (x,p,pr)
+res = [select (c,p,pr)
        for c in table1
        for p in table2
        let pr = p.price
