@@ -577,7 +577,56 @@ We're planning to support Apache Spark in the future, including running queries
 on top of HDFS files. Actually, we're considering Apache Spark to be the only
 real way to massively parallelize PythonQL queries in the future.
 
-## 18. Help/Bugs/Suggestions
+## 18. Query Hints
+
+We're planning to build a full optimizer for PythonQL, but this effort will take quite
+some time to materialize. In the meanwhile (and possible as a future workaround for plans
+that the optimizer won't get right) we are adding query hints that let you control how the
+PythonQL query plans will be executed. Currently we provide join implementation and direction
+hints. Since joins are specified via conditions on tuple variables, so are hints. Here is an
+example on how to specify an index join, in which the left relation is scanned and the right one
+is indexed:
+
+```python
+#coding: pythonql
+
+res = [select (x.id,y.id)
+       for x in table1
+       for y in table2
+       where x.id == y.id and hint('index','x','y')
+     ]
+```
+
+If we want to scan over the right side and build an index on the left side, we
+reverse the order of join variables in the hint:
+
+```python
+#coding: pythonql
+
+res = [select (x.id,y.id)
+       for x in table1
+       for y in table2
+       where x.id == y.id and hint('index','y','x')
+     ]
+```
+
+If we don't want to use an index join, but want a nested loops join with
+right-hand side being scanned once and left-hand side being scanned once for
+each tuple of the right relation, we can write the following query:
+
+```python
+#coding: pythonql
+
+res = [select (x.id,y.id)
+       for x in table1
+       for y in table2
+       where x.id == y.id and hint('nl','y','x')
+     ]
+```
+
+We'll be introducing more hints as we build more implementation of operators in PythonQL.
+
+## 19. Help/Bugs/Suggestions
 
 We have a mailing list running on Google groups where you can ask any questions,
 report bugs or make suggestions: https://groups.google.com/forum/#!forum/pythonql
