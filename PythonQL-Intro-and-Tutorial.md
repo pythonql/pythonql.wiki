@@ -520,10 +520,9 @@ res = [ select (t.a as a, t.b as b)
 
 ## 15. PythonQL and SQL Databases
 
-We haven't build a real SQL Database wrapper yet, but in the meanwhile you can
-use libraries like psycopg2 or SQLAlchemy to get data from the database into an
-iterator, and then PythonQL can run on top of such iterator. We have a convenience
-function ```wrap_tuples(tuples,columns)``` that wraps a tuple iterator and provides
+Currently we only have a PostgreSQL wrapper, if you want to query other databases,
+you can use SQLAlchemy to get data from the database into an iterator, and then PythonQL can run on top of such iterator. 
+We have a convenience function ```wrap_tuples(tuples,columns)``` that wraps a tuple iterator and provides
 a list of tuples with names. So you can do queries like:
 
 ```python
@@ -533,9 +532,37 @@ res = [ select (t.name, t.salary)
         from wrap_tuples(tuple_source, ['name','salary']) ]
 ```
 
-In the future we plan full-scale support of SQL databases, which will include
-sending queries to them when we see that a serious chunk of PythonQL can be
-performed at the source database.
+If you're using PostgreSQL, we have a much more powerful solution for you.
+You need to use SQL Alchemy to specify the engine and create a PostgreSQL source (a table).
+Then you can use this source in your PythonQL query and parts of the query that can be
+handled by PostgreSQL will be pushed into it. Here is an example:
+
+```python
+#coding: pythonql
+
+# Import the create_engine functions from SQL Alchemy and our PostgreSQL source
+from sqlalchemy import create_engine
+from pythonql.sources.postgresql import PostgresTable
+
+# Create the database engine
+engine = create_engine('postgresql://localhost:5432/test')
+
+# Specify the tables that will be used in the query. You can also specify which
+# schema the tables are in (public by default).
+
+table1 = PostgresTable(engine,table_name='client')
+table2 = PostgresTable(engine,table_name='product',schema_name='products')
+
+# Use the tables in your query:
+
+res = [select (x,p,pr)
+       for c in table1
+       for p in table2
+       let pr = p.price
+       where c.id == p.client_id
+     ]
+
+```
 
 ## 16. PythonQL and NoSQL Databases
 
