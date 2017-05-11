@@ -36,7 +36,9 @@
 
 [17. PythonQL and Apache Spark & Hadoop](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#17-pythonql-and-apache-spark--hadoop)
 
-[18. Help / Bugs / Suggestions](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#18-helpbugssuggestions)
+[18. Query Hints](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#18-query-hints)
+
+[19. Help / Bugs / Suggestions](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#19-helpbugssuggestions)
 ***
 
 
