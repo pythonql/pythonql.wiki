@@ -563,6 +563,8 @@ res = [select (x,p,pr)
      ]
 
 ```
+In the case above the entire join will be pushed to the PostgreSQL database and only tuple construction will
+happen in the Python runtime of PythonQL.
 
 ## 16. PythonQL and NoSQL Databases
 
