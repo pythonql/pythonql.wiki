@@ -640,7 +640,7 @@ facilities to do just that:
 #coding: pythonql
 
 from pythonql.debug import Debug
-Debug().print_program()  # prints the original plans
+Debug().print_program()  # prints the original plans with the entire PythonQL script
 Debug().print_optimized=True # prints optimized plans
 
 res = [select (x.id,y.id)
