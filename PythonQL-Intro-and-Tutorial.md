@@ -192,11 +192,6 @@ result = [ (x,y)
          ]
 ```
 
-We don't have a special notation for outer joins in PythonQL (vs. SQL for example), because typically
-outer joins are used in conjunction with a GROUP BY. But in the case of PythonQL we have much more
-flexibility to express <b>group by</b> queries in a more simple manner. So this trick above is sufficient
-for doing a standalone left outer join. Next, we move to <b>group by</b>.
-
 ## 7. Grouping
 
 Grouping in PythonQL is more natural than in SQL and follows the paradigms of OQL and XQuery.
