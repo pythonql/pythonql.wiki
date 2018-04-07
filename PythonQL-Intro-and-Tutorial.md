@@ -38,7 +38,9 @@
 
 [18. Query Hints](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#18-query-hints)
 
-[19. Help / Bugs / Suggestions](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#19-helpbugssuggestions)
+[19. Debugging query plans](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#19-debugging-query-plans)
+
+[20. Help / Bugs / Suggestions](https://github.com/pythonql/pythonql/wiki/PythonQL-Intro-and-Tutorial#20-helpbugssuggestions)
 ***
 
 
@@ -176,18 +178,18 @@ For example the <i>(x, sum_y)</i> as in the previous query.
 Join in a very common operation in data wrangling and Python's list comprehensions already take care of the inner join case. 
 In fact the two previous examples had joins in them: we have two variable iterating over different generators, producing all possible pairs of values, and then we had a filter condition.
 
-Let's look at the case of left outer join. In this case we are iterating over <i>left</i> object, and there might be zero matches with the <i>right</i> objects. But in the case of no match we still want to keep the <i>left</i> object, and bind the right variable to a None. In PythonQL the <b>let</b> clause will help us:
+Let's look at the case of left outer join. In this case we are iterating over <i>left</i> object, and there might be zero matches with the <i>right</i> objects. But in the case of no match we still want to keep the <i>left</i> object, and bind the right variable to a None. We have a special helper function that does exactly that:
 
 ```python
 #coding: pythonql
+from pythonql.helpers import outer
 
 result = [ (x,y)
            for x in range(1,10)
-           let ys = [  y for y in range(1,10) 
-                      where x%2 == 0 and x > y ],
-               ys_and_none = ys if ys != [] else [ None ]
-
-           for y in ys_and_none ]
+           for y in outer([ select y 
+                            for y in range(1,10) 
+                            where x%2 == 0 and x > y ])
+         ]
 ```
 
 We don't have a special notation for outer joins in PythonQL (vs. SQL for example), because typically
@@ -628,7 +630,28 @@ res = [select (x.id,y.id)
 
 We'll be introducing more hints as we build more implementation of operators in PythonQL.
 
-## 19. Help/Bugs/Suggestions
+## 19. Debugging query plans
+
+When you are not getting the desired behaviour from your queries, it might be useful to look
+at the original and optimized query plans to see what you're actually running. PythonQL has the
+facilities to do just that:
+
+```python
+#coding: pythonql
+
+from pythonql.debug import Debug
+Debug().print_program()  # prints the original plans
+Debug().print_optimized=True # prints optimized plans
+
+res = [select (x.id,y.id)
+       for x in table1
+       for y in table2
+       where x.id == y.id
+     ]
+```
+
+
+## 20. Help/Bugs/Suggestions
 
 We have a mailing list running on Google groups where you can ask any questions,
 report bugs or make suggestions: https://groups.google.com/forum/#!forum/pythonql
