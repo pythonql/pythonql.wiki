@@ -392,8 +392,8 @@ pattern matching query will do the job:
 ```python
 res = [  select x
           match {
-            "last_name" : as _,
-            "first_name" : as _,
+            "last" : as _,
+            "first" : as _,
             "age" : as a where a > 25,
             "address" : {
                "city" : as _,
