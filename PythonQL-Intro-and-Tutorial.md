@@ -364,9 +364,9 @@ The pattern matching syntax also allows for extracting data into variables and s
 people = [ {'first':'John', 'last':'Doe', 'age':30,
              'address' : {'city':'San Jose', 'zipcode':92122}},
            {'first':'Daniela', 'last':'Kleene', 'age':40, 
-             'address' : {'city':'San Jose', 'street':'Main', zipcode:92314}},
+             'address' : {'city':'San Jose', 'street':'Main', 'zipcode':92314}},
            {'first':'Jerry', 'last':'Lee', 'age':50, 'occupation':'Engineer', 
-             'address' : {'city':'San Jose', zipcode:93213}}
+             'address' : {'city':'San Jose', 'zipcode':93213}}
 ]
 ```
 
@@ -375,7 +375,7 @@ There is some variation in structure among these records, Daniela has an extra <
 ```python
 res = [ select (l, z)
         match {
-         "last_name" : as l,
+         "last" : as l,
          "age" : as a where a > 25,
          "address" : {
              "city" : "San Jose",
