@@ -391,7 +391,7 @@ pattern matching query will do the job:
 
 ```python
 res = [  select x
-          match {
+          match exact {
             "last" : as _,
             "first" : as _,
             "age" : as a where a > 25,
@@ -400,7 +400,6 @@ res = [  select x
                "zipcode" : as _
             }
           } as x in people ]
-]
 ```
 
 This query will only match the first record in the people list. These types of queries can be very useful in a scenario, when you have a lot of incomplete records in your JSON database, and you need to query only the complete ones.
